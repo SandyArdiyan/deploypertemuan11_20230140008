@@ -1,30 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml" xmlns="http://www.w3.org/1999/html">
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Register - Aplikasi</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); width: 100%; max-width: 450px; }
+        h2 { color: #333; margin-bottom: 8px; font-weight: 600; text-align: center; }
+        p.subtitle { text-align: center; color: #6c757d; font-size: 14px; margin-bottom: 24px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-size: 14px; color: #495057; font-weight: 500; }
+        input { width: 100%; padding: 11px 16px; border: 1px solid #ced4da; border-radius: 8px; font-size: 14px; transition: all 0.3s; }
+        input:focus { border-color: #28a745; outline: none; box-shadow: 0 0 0 3px rgba(40,167,69,0.1); }
+        button { width: 100%; padding: 12px; background: #28a745; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background 0.3s; margin-top: 10px; }
+        button:hover { background: #218838; }
+        .footer-text { margin-top: 24px; font-size: 14px; color: #6c757d; text-align: center; }
+        .footer-text a { color: #28a745; text-decoration: none; font-weight: 600; }
+        .footer-text a:hover { text-decoration: underline; }
+    </style>
 </head>
 <body>
-<h1>Home</h1>
 
-<p>
-    Username:
-    <span th:text="${user.username}"></span>
-</p>
+<div class="card">
+    <h2>Daftar Akun</h2>
+    <p class="subtitle">Lengkapi data di bawah untuk membuat akun baru</p>
 
-<p>
-    Nama:
-    <span th:text="${profile.nama}"></span>
-</p>
+    <form th:action="@{/register}" method="post" th:object="${request}">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" th:field="*{username}" placeholder="Buat username" required>
+        </div>
 
-<p>
-    Alamat:
-    <span th:text="${profile.alamat}"></span>
-</p>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" th:field="*{password}" placeholder="Buat password" required>
+        </div>
 
-<a th:href="@{/logout}">Logout</a>
-    Logout
-</a>
+        <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" th:field="*{nama}" placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+            <label>Alamat</label>
+            <input type="text" th:field="*{alamat}" placeholder="Masukkan alamat tempat tinggal" required>
+        </div>
+
+        <button type="submit">Daftar Sekarang</button>
+    </form>
+
+    <div class="footer-text">
+        Sudah punya akun? <a th:href="@{/login}">Login disini</a>
+    </div>
+</div>
 
 </body>
 </html>

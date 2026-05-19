@@ -2,33 +2,52 @@
 <html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Dashboard - Utama</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f4f6f9; color: #333; margin: 0; padding: 0; }
+        .navbar { background: #ffffff; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .navbar .logo { font-size: 20px; font-weight: bold; color: #4a90e2; }
+        .logout-btn { padding: 8px 16px; background: #dc3545; color: white; text-decoration: none; font-size: 14px; font-weight: 500; border-radius: 6px; transition: background 0.3s; }
+        .logout-btn:hover { background: #c82333; }
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .welcome-card { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 24px; }
+        .welcome-card h1 { margin: 0 0 10px 0; color: #222; font-size: 28px; }
+        .welcome-card p { margin: 0; color: #6c757d; }
+        .profile-section { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .profile-section h3 { margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #f1f3f5; padding-bottom: 10px; color: #495057; }
+        .profile-grid { display: grid; grid-template-columns: 150px 1fr; row-gap: 16px; font-size: 16px; }
+        .label { font-weight: 600; color: #6c757d; }
+        .value { color: #212529; }
+    </style>
 </head>
 <body>
 
-<form th:action="@{/register}" method="post" th:object="${request}">
+<div class="navbar">
+    <div class="logo">MyApplication</div>
+    <a th:href="@{/logout}" class="logout-btn">Logout</a>
+</div>
 
-    <input type="text"
-           th:field="*{username}"
-           placeholder="Username">
+<div class="container">
+    <div class="welcome-card">
+        <h1>Halo, <span th:text="${user.profile.nama}"></span>!</h1>
+        <p>Selamat datang kembali di dashboard utama sistem Anda.</p>
+    </div>
 
-    <input type="password"
-           th:field="*{password}"
-           placeholder="Password">
+    <div class="profile-section">
+        <h3>Detail Informasi Profil</h3>
+        <div class="profile-grid">
+            <div class="label">Username</div>
+            <div class="value" th:text="${user.username}"></div>
 
-    <input type="text"
-           th:field="*{nama}"
-           placeholder="Nama">
+            <div class="label">Nama Lengkap</div>
+            <div class="value" th:text="${user.profile.nama}"></div>
 
-    <input type="text"
-           th:field="*{alamat}"
-           placeholder="Alamat">
-
-    <button type="submit">
-        Register
-    </button>
-
-</form>
+            <div class="label">Alamat Tinggal</div>
+            <div class="value" th:text="${user.profile.alamat}"></div>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
